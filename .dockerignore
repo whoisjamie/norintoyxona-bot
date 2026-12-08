@@ -1,0 +1,24 @@
+# Git
+.git
+.gitignore
+
+# Python/Poetry
+__pycache__/
+*.pyc
+.venv
+
+
+# IDEs
+.idea
+.vscode
+.DS_Store
+
+# Environment
+.env
+
+# Docker
+Dockerfile
+docker-compose.yml
+
+# Logs
+logs/

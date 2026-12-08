@@ -1,0 +1,29 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+*.iml
+logs/
+.DS_Store
+.venv/
+venv/
+
+# Frontend
+node_modules/
+webapp/dist/
+admin-web/dist/
+
+# API media cache
+media_cache/
+
+# Local compose overrides (see docker-compose.override.yml.example)
+docker-compose.override.yml

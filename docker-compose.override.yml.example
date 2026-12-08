@@ -1,0 +1,31 @@
+# Local development overrides.
+#
+# Copy to `docker-compose.override.yml` (gitignored, picked up automatically):
+#     cp docker-compose.override.yml.example docker-compose.override.yml
+#
+# This re-publishes the database, Redis and API ports to your machine, which
+# the production compose file deliberately does not do — on a public VPS,
+# exposing Postgres on 0.0.0.0:5432 behind a default password is how databases
+# get taken over.
+
+services:
+  db:
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  redis:
+    ports:
+      - "127.0.0.1:6379:6379"
+
+  api:
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DEBUG=true
+
+  # Caddy needs a real domain and public ports 80/443, so it is off locally.
+  # Reach the API directly at http://localhost:8000 instead.
+  caddy:
+    profiles:
+      - donotstart

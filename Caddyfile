@@ -1,0 +1,33 @@
+# TLS termination for the API.
+#
+# Telegram requires Mini Apps — and every endpoint they call — to be served over
+# HTTPS with a valid certificate. Caddy obtains and renews a Let's Encrypt
+# certificate automatically; point API_DOMAIN's A record at this host first.
+
+{$API_DOMAIN} {
+	encode gzip zstd
+
+	# The API sets its own CORS headers; Caddy must not duplicate them.
+	reverse_proxy api:8000 {
+		header_up X-Real-IP {remote_host}
+	}
+
+	# Cached venue images are large and immutable.
+	@media path /api/v1/media/*
+	header @media Cache-Control "public, max-age=31536000, immutable"
+
+	header {
+		# The API is JSON-only and never framed.
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	log {
+		output file /data/access.log {
+			roll_size 10MiB
+			roll_keep 5
+		}
+	}
+}

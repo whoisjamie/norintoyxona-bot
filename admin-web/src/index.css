@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+
+/*
+ * Unlike the Mini App, this is an ordinary website: it follows the operating
+ * system's light/dark preference rather than Telegram's theme. Tailwind's
+ * default `dark:` variant is prefers-color-scheme based, which is exactly
+ * what we want — do not redefine it to a class-based variant.
+ */
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, Helvetica,
+    Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
